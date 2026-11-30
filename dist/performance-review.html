@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smile Lab · 三方案性能检查</title><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}body{margin:0;background:#131b23;color:#e5ecec;font:14px/1.7 system-ui,sans-serif}main{max-width:900px;margin:32px auto;padding:0 20px}h1{font-size:24px}a{color:#a8dedb}button{font:inherit;padding:10px 18px;background:#d6e5bc;border:0;border-radius:8px;cursor:pointer}button:disabled{opacity:.5}canvas{display:block;width:270px;height:480px;max-width:100%;background:radial-gradient(ellipse,#344253,#19222f);border-radius:14px;margin:20px auto}table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:10px 5px;border-bottom:1px solid #fff2}.note{color:#a6b8bf}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px}#status{min-height:48px}@media(max-width:520px){main{padding:0 12px}table{font-size:10px}th,td{padding:9px 2px}}</style></head>
+<body><main><a href="./art-preview.html">← 三方案预览</a><h1>三方案 · 同预算性能检查</h1>
+<p>每套预热 2 秒、采样 12 秒，顺序运行约 42 秒。标准档、180 颗/轮、108 滴雨、移动头部代理，同时播放雨与烟花作组合压力场景。请保持页面前台。</p>
+<p class="note">无摄像头；记录物理和 Canvas 绘制提交 CPU 时间及浏览器帧间隔，不含真实人脸推理、GPU 完成时间、能耗或完整内存。每轮随机粒子略有差异，小差距不能据此排名。</p>
+<button id="run">开始三方案检查</button> <button id="download" disabled>导出报告</button><p id="status" role="status">等待开始</p>
+<canvas id="canvas" width="540" height="960" aria-label="性能检查中的当前方案"></canvas>
+<table><thead><tr><th>方案</th><th>CPU P50 / P95 ms</th><th>帧间隔 P95 ms</th><th>活跃峰值</th><th>碰撞</th></tr></thead><tbody id="results"></tbody></table>
+<details><summary>完整结果与测试条件</summary><pre id="report">检查完成后显示</pre></details>
+</main><script type="module" src="./performance-review.mjs"></script></body></html>

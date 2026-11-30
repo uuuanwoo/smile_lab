@@ -1,0 +1,46 @@
+// Historical browser fixture for the early calibration UI; excluded from npm test.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {mkdir,readFile} from 'node:fs/promises';
+const require=createRequire(import.meta.url);
+const {chromium}=require(process.env.SMILE_PLAYWRIGHT_MODULE||'playwright');
+const base=process.env.SMILE_TEST_URL||'http://localhost:4173';
+const out='/private/tmp/smile-lab-qa';await mkdir(out,{recursive:true});
+const browser=await chromium.launch({headless:true,executablePath:chromium.executablePath(),args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+try{
+ const context=await browser.newContext({viewport:{width:1440,height:1100},permissions:['camera'],acceptDownloads:true});
+ const page=await context.newPage();const errors=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(base,{waitUntil:'networkidle'});
+ assert.equal(await page.locator('#inferRate').textContent(),'—');
+ let size=await page.locator('#stage').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.002);
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ await page.screenshot({path:out+'/desktop.png',fullPage:true});
+ await page.locator('#validationPhase').click();assert.ok(await page.locator('#param-smile').isDisabled());
+ await page.locator('#calibrationPhase').click();assert.ok(await page.locator('#param-smile').isEnabled());
+ await page.locator('#param-smile').fill('0.42');assert.equal(await page.locator('#value-smile').textContent(),'0.42');
+ await page.locator('#resetConfig').click();assert.equal(await page.locator('#value-smile').textContent(),'0.28');
+ await page.locator('#startCamera').click();
+ await page.waitForFunction(()=>document.getElementById('emptyStage').hidden||!document.getElementById('cameraError').hidden,null,{timeout:90000});
+ const errorText=await page.locator('#cameraError').textContent();
+ assert.ok(await page.locator('#emptyStage').isHidden(),'Camera/model failed: '+errorText);
+ await page.waitForFunction(()=>Number(document.getElementById('inferRate').textContent)>0,null,{timeout:30000});
+ assert.equal(await page.locator('#stateHint').textContent(),'请正面入镜，让面部位于竖屏中央。');
+ await page.locator('#validationPhase').click();
+ await page.locator('#recordTrial').click();
+ await page.waitForFunction(()=>document.getElementById('sampleCount').textContent==='01',null,{timeout:15000});
+ assert.equal(await page.locator('#agreementRate').textContent(),'0%');
+ assert.equal(await page.locator('#validationCount').textContent(),'01');
+ const downloadPromise=page.waitForEvent('download');await page.locator('#exportReport').click();
+ const download=await downloadPromise;await download.saveAs(out+'/report.json');
+ const report=JSON.parse(await readFile(out+'/report.json','utf8'));
+ assert.equal(report.trials.length,1);assert.equal(report.trials[0].majority,'unknown');assert.equal(report.trials[0].agreement,0);assert.ok(report.trials[0].total>15);
+ assert.equal(report.trials[0].counts.unknown,report.trials[0].total);
+ await page.screenshot({path:out+'/camera-active.png',fullPage:true});
+ await page.locator('#stopCamera').click();assert.ok(await page.locator('#emptyStage').isVisible());assert.ok(await page.locator('#recordTrial').isDisabled());
+ await page.setViewportSize({width:390,height:844});await page.screenshot({path:out+'/mobile.png',fullPage:true});
+ size=await page.locator('#stage').boundingBox();assert.ok(Math.abs(size.width/size.height-9/16)<.002);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+ assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({passed:true,viewportChecks:['1440 desktop','390 mobile'],realModelLoaded:true,camera:'synthetic no-face device; actual human expression accuracy awaits user calibration',unknownSampleFrames:report.trials[0].total,screenshots:out},null,2));
+ await context.close();
+}finally{await browser.close();}

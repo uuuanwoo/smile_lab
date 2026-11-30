@@ -1,0 +1,70 @@
+{
+  "createdAt": "2026-11-28T06:24:58.033Z",
+  "scope": "CPU physics + Canvas submission; excludes real camera/model inference, GPU completion, energy, total memory",
+  "conditions": {
+    "logicalWidth": 360,
+    "logicalHeight": 640,
+    "dpr": 1.5,
+    "quality": "standard, no automatic degradation",
+    "amountPerLaunch": 180,
+    "rainDrops": 108,
+    "launchEveryMs": 5600,
+    "warmupMs": 2000,
+    "sampleMs": 12000,
+    "movingHead": true,
+    "rainAndFireTogether": true,
+    "styleOrder": [
+      "candy",
+      "prism",
+      "pop"
+    ],
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36"
+  },
+  "results": [
+    {
+      "id": "candy",
+      "name": "糖果花火",
+      "samples": 720,
+      "cpuP50Ms": 0.40000009536743164,
+      "cpuP95Ms": 1.3000001907348633,
+      "cpuMaxMs": 5.599999904632568,
+      "frameIntervalP50Ms": 16.69999999999891,
+      "frameIntervalP95Ms": 17.600000000000364,
+      "frameIntervalsOver33_4Ms": 0,
+      "clampedFrames": 0,
+      "simulationSeconds": 12.000899999999996,
+      "peakActive": 180,
+      "hits": 109
+    },
+    {
+      "id": "prism",
+      "name": "棱镜星瀑",
+      "samples": 721,
+      "cpuP50Ms": 0.39999961853027344,
+      "cpuP95Ms": 0.8000001907348633,
+      "cpuMaxMs": 3.6000003814697266,
+      "frameIntervalP50Ms": 16.69999999999709,
+      "frameIntervalP95Ms": 17.600000000002183,
+      "frameIntervalsOver33_4Ms": 0,
+      "clampedFrames": 0,
+      "simulationSeconds": 12.01749999999999,
+      "peakActive": 180,
+      "hits": 64
+    },
+    {
+      "id": "pop",
+      "name": "波普庆典",
+      "samples": 720,
+      "cpuP50Ms": 0.40000009536743164,
+      "cpuP95Ms": 1,
+      "cpuMaxMs": 4.599999904632568,
+      "frameIntervalP50Ms": 16.69999999999709,
+      "frameIntervalP95Ms": 17.60000000000582,
+      "frameIntervalsOver33_4Ms": 0,
+      "clampedFrames": 0,
+      "simulationSeconds": 11.999699999999974,
+      "peakActive": 180,
+      "hits": 120
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+.DS_Store
+*.tar.gz
+*.log
+*.zip
+.openai/
+ui-backups/
+.env
+.env.*
+!.env.example
+artifacts/
+coverage/
+test-results/
+playwright-report/

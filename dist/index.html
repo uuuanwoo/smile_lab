@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#120e19"><meta name="description" content="实时识别、竖屏实拍与效果参数调整。画面仅在本机处理。"><title>Smile Lab · 效果调试台</title><link rel="icon" href="./icon.svg?v=plum-2" type="image/svg+xml"><link rel="stylesheet" href="./style.css"></head>
+<body>
+<header class="topbar"><a class="brand" href="./" aria-label="Smile Lab 首页"><span class="brand-icon">◡</span><span>SMILE LAB</span></a></header>
+<main class="workspace">
+<aside class="recognition-column side-column" aria-label="实时识别与阈值调整">
+<section class="card signals-card">
+<div class="card-title"><h2>实时识别</h2><button class="text-button" id="resetConfig">恢复默认</button></div>
+<div class="state-list" aria-label="实时表情状态"><span data-label="neutral">平静</span><span data-label="smile">微笑</span><span data-label="laugh">大笑</span></div>
+<div class="recognition-body">
+<p class="state-hint" id="stateHint" aria-live="polite">开启镜头后，在这里观察识别结果。</p>
+<p class="threshold-help" id="thresholdHelp">拖动圆点调整阈值，填充条显示实时强度。</p>
+<div class="signal-control">
+<div class="signal-row"><span>笑容强度</span><div class="signal-current"><span>实时</span><output id="smileValue">—</output></div></div>
+<div class="threshold-track" id="smileThresholdTrack" role="group" aria-label="笑容强度与阈值" aria-describedby="thresholdHelp">
+<div class="threshold-rail"><span id="smileBar" class="signal-fill"></span></div>
+<button type="button" role="slider" class="threshold-handle smile-threshold" id="param-smile" data-threshold="smile" aria-label="微笑阈值" aria-orientation="horizontal" aria-valuemin="0.01" aria-valuemax="0.58" aria-valuenow="0.28"></button>
+<button type="button" role="slider" class="threshold-handle laugh-threshold" id="param-laugh" data-threshold="laugh" aria-label="大笑阈值" aria-orientation="horizontal" aria-valuemin="0.38" aria-valuemax="0.90" aria-valuenow="0.68"></button>
+</div>
+<div class="threshold-values"><label class="smile-threshold" for="param-smile">微笑阈值 <output id="value-smile" for="param-smile">—</output></label><label class="laugh-threshold" for="param-laugh">大笑阈值 <output id="value-laugh" for="param-laugh">—</output></label></div>
+</div>
+<div class="signal-control">
+<div class="signal-row"><span>张嘴程度</span><div class="signal-current"><span>实时</span><output id="jawValue">—</output></div></div>
+<div class="threshold-track" id="jawThresholdTrack" role="group" aria-label="张嘴程度与阈值" aria-describedby="thresholdHelp">
+<div class="threshold-rail jaw-rail"><span id="jawBar" class="signal-fill"></span></div>
+<button type="button" role="slider" class="threshold-handle jaw-threshold" id="param-jaw" data-threshold="jaw" aria-label="张嘴辅助阈值" aria-orientation="horizontal" aria-valuemin="0.02" aria-valuemax="0.60" aria-valuenow="0.16"></button>
+</div>
+<div class="threshold-values"><label class="jaw-threshold" for="param-jaw">张嘴辅助阈值 <output id="value-jaw" for="param-jaw">—</output></label></div>
+</div>
+<div class="chart-wrap"><canvas id="signalChart" aria-label="最近八秒笑容与张嘴信号曲线"></canvas><span>最近 8 秒</span><div class="chart-legend"><i></i>笑容<i></i>张嘴</div></div>
+<div class="telemetry"><span>识别 <b id="inferRate">—</b> Hz</span><span>推理 <b id="inferTime">—</b> ms</span><span>渲染 <b id="renderRate">—</b> FPS</span></div>
+<details class="advanced param-group"><summary>稳定性与触发设置 <span>＋</span></summary><div class="group-body"><div id="advancedSliders"></div><p class="formula" id="formula"></p></div></details>
+</div>
+</section>
+</aside>
+<section class="preview-column" aria-label="实时效果预览">
+<div class="preview-heading"><div class="preview-title-tools" role="group" aria-label="预览工具栏"><h1>实拍预览</h1><div class="display-toggles"><label class="toggle-label"><input type="checkbox" id="clearScreen"><span>清屏</span></label><label class="toggle-label"><input type="checkbox" id="mirror" checked><span>镜像</span></label><label class="toggle-label"><input type="checkbox" id="showLandmarks"><span>关键点</span></label><label class="toggle-label"><input type="checkbox" id="showCollider"><span>碰撞轮廓</span></label></div></div><button id="cameraToggle" class="primary camera-toggle" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="5" width="10" height="10" rx="2"/><path d="m12 8 5-3v10l-5-3z"/></svg><span>开启摄像头</span></button></div>
+<div class="stage-bay"><div class="live-frame"><div class="live-stage" id="stage" data-state="unknown"><video id="video" playsinline muted autoplay></video><canvas id="overlay" aria-hidden="true"></canvas>
+<div class="burst-targets" id="burstTargets" role="group" aria-label="爆点位置编辑" hidden><button class="burst-target" data-burst="1" aria-label="第一束爆点，拖动或用方向键调整">1</button><button class="burst-target" data-burst="2" aria-label="第二束爆点，拖动或用方向键调整">2</button></div>
+</div>
+<img id="liveInterface" class="live-interface" src="./assets/live-ui.svg" width="450" height="920" alt="" aria-hidden="true" draggable="false" decoding="async">
+</div></div>
+<div id="cameraError" class="error-box" role="alert" hidden></div>
+</section>
+<aside class="adjustment-column side-column" aria-label="参数调整">
+<div class="adjustment-heading"><h2>参数调整</h2></div>
+<div class="inspection-tools" aria-label="暂停与定格预览">
+<div class="inspection-buttons"><button id="pausePreview" class="secondary" aria-pressed="false">播放</button><button id="inspectTargets" class="secondary" aria-pressed="false">定位爆点</button><button id="inspectMaterial" class="secondary">看描边</button></div>
+<div class="inspection-timeline"><label for="previewTimeline">时间轴</label><input id="previewTimeline" type="range" min="0" max="6.4" step="0.01" value="0" aria-label="特效预览时间"><output id="previewTime" for="previewTimeline">0.00 s</output></div>
+</div>
+<div class="adjustment-scroll" tabindex="0" aria-label="可滚动的效果参数">
+<section class="visual-section"><h3 class="control-heading">视觉方案</h3><p id="parameterStatus" class="parameter-error" role="alert" hidden></p><div id="popControls"></div></section>
+<details class="param-group collision-group"><summary>头部碰撞<span>＋</span></summary><div class="group-body">
+<div class="section-heading"><span class="panel-note">碰撞互动</span><label class="switch-label"><input type="checkbox" id="collisionEnabled" aria-label="开启头部碰撞" checked><span class="switch-track"></span><span>开启</span></label></div>
+<div class="physics-status-row"><span id="headStatus" class="head-status">等待清晰人脸</span><div class="physics-stats"><span><b id="particleCount">0</b> 粒子</span><span><b id="collisionCount">0</b> 碰撞</span></div></div>
+<p id="collisionHint" class="collision-hint" aria-live="polite">开启镜头并正面入镜后，可发射测试烟花。</p><div class="collision-actions"><button class="primary" id="testBurst" disabled>测试烟花 <span>✧</span></button><button class="secondary" id="clearSparks" disabled>清空粒子</button></div>
+<div class="slider-field"><div class="slider-label"><label for="physics-restitution">反弹强度</label><output id="physics-restitution-value" for="physics-restitution">0.68</output></div><input type="range" id="physics-restitution" min="0.3" max="0.95" step="0.01" value="0.68"><div class="slider-extents"><span>轻柔</span><span>弹性</span></div></div><div class="slider-field"><div class="slider-label"><label for="physics-amount">每轮粒子数量</label><output id="physics-amount-value" for="physics-amount">120 颗</output></div><input type="range" id="physics-amount" min="60" max="180" step="10" value="120"><div class="slider-extents"><span>轻盈</span><span>丰富</span></div></div>
+<p class="info-note stage-note">碰撞轮廓是包含额头的二维近似，可在预览上方开启查看。</p>
+<div id="popCollisionControls"></div></div></details>
+
+<details class="param-group runtime-group"><summary>运行开销<span>＋</span></summary><div class="group-body"><div id="vfxSlot" class="performance-readout"></div></div></details>
+</div>
+</aside>
+</main><script type="module" src="./app.mjs"></script></body></html>
