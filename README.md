@@ -51,9 +51,7 @@ npm run check
 npm test
 ```
 
-`check` 检查项目脚本语法；`test` 使用 Node.js 内置测试运行器，覆盖识别状态机、重复触发、坐标与碰撞、粒子预算、材质参数、阈值边界、方案保存与默认值。当前整理时 68 项测试通过，详见 [QA.md](QA.md)。GitHub 上的 Checks 工作流运行同样两项检查，不自动部署网站。
-
-`tests/browser-*.mjs` 是早期界面或独立 Three.js 视觉实验的辅助脚本，不属于当前主页的自动测试，部分早期界面选择器已经过时；没有纳入上述 68 项通过结果。
+`check` 检查项目脚本语法；`test` 使用 Node.js 内置测试运行器，覆盖识别状态机、重复触发、坐标与碰撞、粒子预算、材质参数、阈值边界、方案保存与默认值。当前版本的测试结果见 [QA.md](QA.md)。GitHub 上的 Checks 工作流运行同样两项检查，不自动部署网站。
 
 ## 工程结构
 
@@ -66,11 +64,11 @@ npm test
 | `dist/parameter-panel.mjs`、`pop-config.mjs`、`effect-inspector.mjs` | 参数、方案、暂停与时间轴 |
 | `dist/default-settings.mjs` | 当前固化的默认参数 |
 | `dist/assets/` | 直播 SVG、透明元素图片 |
-| `dist/vendor/` | 固定版本的识别运行库、模型和实验页 Three.js 运行库 |
-| `tests/`、`tools/` | 单元测试、语法检查、历史素材导出工具 |
-| `docs/` | 历次设计和验证记录 |
+| `dist/vendor/` | 固定版本的 MediaPipe 识别运行库与模型 |
+| `tests/`、`tools/` | 当前模块的单元测试与语法检查 |
+| `docs/` | 当前版本的素材说明与上传说明 |
 
-`dist/` 同时保留早期视觉探索页面。主入口为 `index.html`，当前主界面使用 Canvas 2D；Three.js 资源用于独立实验页面。历史素材导出工具可通过 `SMILE_CANVAS_MODULE` 指定已安装的 `@napi-rs/canvas`，通过 `SMILE_CJK_FONT` 指定中文字体，不属于运行主页所需依赖。
+仓库只保留当前实拍版本、两套可选方案及其必需资源。主界面使用 Canvas 2D，所有素材均来自 `dist/assets/`。
 
 ## 性能与识别边界
 
@@ -84,4 +82,4 @@ npm test
 
 上传准备及目录说明见 [docs/GITHUB.md](docs/GITHUB.md)。静态发布目录为 `dist/`，没有前端构建步骤；保留 `vendor/` 和 `assets/` 的相对路径。页面加载后由用户主动开启摄像头。
 
-第三方运行库说明见 [dist/vendor/THIRD_PARTY_NOTICES.md](dist/vendor/THIRD_PARTY_NOTICES.md)，图片与界面资源说明见 [docs/ASSETS.md](docs/ASSETS.md)。早期设计记录见 [docs/HISTORY.md](docs/HISTORY.md)。
+第三方运行库说明见 [dist/vendor/THIRD_PARTY_NOTICES.md](dist/vendor/THIRD_PARTY_NOTICES.md)，图片与界面资源说明见 [docs/ASSETS.md](docs/ASSETS.md)。

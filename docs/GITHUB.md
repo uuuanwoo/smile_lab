@@ -7,13 +7,13 @@
 - README 对应当前 V14 主界面和已固化默认参数。
 - `npm run check` 与 `npm test` 可直接运行，无运行时 npm 安装依赖。
 - GitHub Checks 在推送与 PR 时运行语法和单元测试，不自动部署。
-- `.gitignore` 排除本地 hosting 配置、UI 小备份、压缩包、环境文件、日志和依赖目录。
+- `.gitignore` 排除本地 hosting 配置、设计废稿、压缩包、环境文件、日志和依赖目录。
 - `dist/vendor/` 与 `dist/assets/` 是运行所需资源，应随源码一起提交。
 - 未增加项目开源许可证；第三方库的许可证单独保留。
 
 ## 上传方式
 
-可以用 GitHub Desktop 添加当前项目，再选择仓库名称和公开／私有后发布；也可以连接现有的空仓库后推送 `main`。不要上传本地完整备份压缩包或 `.openai/`。
+当前代码仓库为 https://github.com/uuuanwoo/smile_lab 。可用 GitHub Desktop 的 Push origin 同步 `main`。不要上传本地完整备份压缩包或 `.openai/`。
 
 GitHub Ready ZIP 是便于传递的源码副本，不包含 `.git`、本地 hosting 配置和 UI 备份；真正的可恢复完整快照单独保留在项目外的 `backups/`。
 

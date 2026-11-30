@@ -12,3 +12,20 @@ artifacts/
 coverage/
 test-results/
 playwright-report/
+
+# Local exploration material is not part of the submitted version.
+/dist/studies/
+/dist/vendor/three/
+/dist/*-study*
+/dist/art-preview.*
+/dist/digital-*
+/dist/three-*
+/dist/performance-review.*
+/dist/pop-studio.*
+/dist/front-wealth-*
+/dist/pop-wealth-*
+/dist/wealth-style-*
+/performance/
+/tools/render-*.mjs
+/docs/*HISTORY*
+/docs/STANDARDS-V1.md

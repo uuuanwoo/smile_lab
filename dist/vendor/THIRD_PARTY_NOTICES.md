@@ -10,7 +10,3 @@ Source: https://storage.googleapis.com/mediapipe-models/face_landmarker/face_lan
 Model documentation and model cards: https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
 
 The model is used for visual facial feature estimation, not identity recognition or confirmation of emotional state.
-
-Three.js 0.180.0 — Copyright three.js authors. Licensed under MIT; see three/LICENSE. Used by the separate Three.js study pages.
-Source: https://github.com/mrdoob/three.js
-Pinned package and source: three/VERSION.json

@@ -1,11 +1,11 @@
 # V14 验证记录
 
-本记录对应当前主界面整理版本，旧版性能采样和旧 UI 检查保存在 [docs/QA-HISTORY.md](docs/QA-HISTORY.md)。
+本记录对应当前提交版本；仓库仅包含当前实拍主界面和相关测试。
 
 ## 自动检查
 
-- `npm run check`：检查项目自身的脚本语法，不执行历史浏览器脚本。
-- `npm test`：Node.js 内置测试运行器；当前 68 项测试通过。
+- `npm run check`：检查项目自身的脚本语法。
+- `npm test`：Node.js 内置测试运行器；当前版本 63 项测试全部通过，覆盖当前实拍所依赖模块。
 - 测试覆盖识别确认与冷却、低阈值退出、丢脸恢复、头部坐标映射与连续碰撞、固定容量预算、材质与描边、方案参数保存、双阈值边界和默认参数。
 - `.github/workflows/checks.yml` 在 GitHub push / pull request 时运行相同检查，无额外 npm 安装步骤。
 
