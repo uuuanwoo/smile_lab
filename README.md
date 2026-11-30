@@ -51,7 +51,7 @@ npm run check
 npm test
 ```
 
-`check` 检查项目脚本语法；`test` 使用 Node.js 内置测试运行器，覆盖识别状态机、重复触发、坐标与碰撞、粒子预算、材质参数、阈值边界、方案保存与默认值。当前版本的测试结果见 [QA.md](QA.md)。GitHub 上的 Checks 工作流运行同样两项检查，不自动部署网站。
+`check` 检查项目脚本语法；`test` 使用 Node.js 内置测试运行器，覆盖识别状态机、重复触发、坐标与碰撞、粒子预算、材质参数、阈值边界、方案保存与默认值。当前版本的测试结果见 [QA.md](QA.md)。GitHub 上的 Checks 工作流运行同样两项检查；Publish Live Demo 工作流验证后发布当前 `dist/` 到 GitHub Pages。
 
 ## 工程结构
 
