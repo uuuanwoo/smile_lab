@@ -67,6 +67,7 @@ function testBurst(){
 }
 $('testBurst').onclick=testBurst;
 $('clearSparks').onclick=()=>{previewPlaying=false;sparks.clear();inspector.hasBurst=false;previewDirty=true;renderUI(performance.now(),true);};
+$('collisionEnabled').checked=true;
 $('collisionEnabled').onchange=()=>{refreshInspection();renderUI(performance.now(),true);};
 syncPhysics();
 const sliderSpecs=[
